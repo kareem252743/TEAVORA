@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAVORA | Premium Tea Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 80px;
+transition:0.4s;
+z-index:1000;
+}
+
+nav.scrolled{
+background:rgba(0,0,0,0.9);
+backdrop-filter:blur(10px);
+padding:15px 80px;
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+color:#d4af37;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#d4af37;
+}
+
+/* HERO بخلفية صورتك */
+.hero{
+height:100vh;
+background:url('Pngtree-dates-teapot-cup-with-tea_15352955.png') center/cover no-repeat fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+/* طبقة تغميق احترافية */
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(to bottom,rgba(0,0,0,0.75),rgba(0,0,0,0.9));
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:800px;
+animation:fadeIn 2s ease forwards;
+opacity:0;
+}
+
+@keyframes fadeIn{
+to{opacity:1; transform:translateY(0);}
+from{opacity:0; transform:translateY(40px);}
+}
+
+.hero h1{
+font-size:70px;
+color:#d4af37;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:40px;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+padding:15px 45px;
+background:#d4af37;
+border-radius:50px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 20px rgba(212,175,55,0.5);
+text-decoration:none;
+color:black;
+}
+
+.btn:hover{
+background:white;
+transform:scale(1.1);
+box-shadow:0 0 40px rgba(255,255,255,0.6);
+}
+
+/* PRODUCTS */
+section{
+padding:120px 80px;
+}
+
+.products{
+background:#111;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+color:#d4af37;
+margin-bottom:70px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+}
+
+.card{
+background:#1a1a1a;
+border-radius:20px;
+overflow:hidden;
+transition:0.5s;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card h3{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:15px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+.card:hover{
+transform:translateY(-15px);
+box-shadow:0 20px 40px rgba(212,175,55,0.3);
+}
+
+/* STORY */
+.story{
+background:linear-gradient(to right,#000,#111);
+text-align:center;
+}
+
+.story p{
+max-width:900px;
+margin:auto;
+line-height:2;
+font-size:20px;
+color:#ccc;
+}
+
+/* FOOTER */
+footer{
+background:black;
+text-align:center;
+padding:40px;
+color:#777;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn{
+position:fixed;
+bottom:30px;
+left:30px;
+background:#25d366;
+color:white;
+font-size:30px;
+padding:15px 20px;
+border-radius:50px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:1000;
+cursor:pointer;
+transition:0.3s;
+text-decoration:none;
+}
+
+.whatsapp-btn:hover{
+transform:scale(1.1);
+box-shadow:0 5px 25px rgba(0,0,0,0.5);
+}
+
+@media(max-width:768px){
+.hero h1{font-size:40px;}
+nav{padding:20px;}
+section{padding:80px 20px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<div class="logo">TEAVORA</div>
+<ul>
+<li><a href="#">الرئيسية</a></li>
+<li><a href="#products">أنواع الشاي</a></li>
+<li><a href="#story">قصتنا</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="hero-content">
+<h1>تجربة شاي فاخرة</h1>
+<p>اكتشف عالماً من الصفاء والنقاء مع أجود أنواع الشاي المختار بعناية.</p>
+<a href="#products" class="btn">اكتشف الآن</a>
+</div>
+</div>
+
+<section id="products" class="products">
+<h2 class="section-title">أنواع الشاي</h2>
+</section>
+
+<section id="story" class="story">
+<h2 class="section-title">قصة TEAVORA</h2>
+<p>
+TEAVORA ليست مجرد علامة تجارية، بل فلسفة تعتمد على اختيار أجود أوراق الشاي
+من أفضل المزارع العالمية، لنمنحك تجربة هدوء وفخامة في كل كوب.
+</p>
+</section>
+
+<footer>
+© 2026 TEAVORA — Luxury Tea Brand
+</footer>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/201030807474" class="whatsapp-btn" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+window.addEventListener("scroll", function(){
+let nav = document.getElementById("navbar");
+nav.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+const cards = document.querySelectorAll(".card");
+window.addEventListener("scroll", () => {
+cards.forEach(card => {
+const cardTop = card.getBoundingClientRect().top;
+if(cardTop < window.innerHeight - 100){
+card.classList.add("show");
+}
+});
+});
+
+/* منع فتح Developer Tools */
+document.addEventListener('contextmenu', function(e) {
+e.preventDefault();
+});
+
+document.addEventListener('keydown', function(e) {
+if (e.key === "F12") {
+e.preventDefault();
+}
+if (e.ctrlKey && e.shiftKey && e.key === "I") {
+e.preventDefault();
+}
+if (e.ctrlKey && e.shiftKey && e.key === "J") {
+e.preventDefault();
+}
+if (e.ctrlKey && e.key === "U") {
+e.preventDefault();
+}
+});
+</script>
+
+</body>
+</html>
